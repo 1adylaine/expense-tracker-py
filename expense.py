@@ -76,10 +76,14 @@ def account_balance(account_type, transactions):
     balance = 0.0
     for transaction in transactions:
         if transaction.account == account_type:
-            balance += transaction.amount
+            if transaction.type == TransactionType.INCOME:
+                balance += transaction.amount
+            else:
+                balance -= transaction.amount
     return balance
 
 def transaction_history(transactions):
     for transaction in transactions:
         print(f"{transaction.type} || {transaction.amount} || {transaction.account} || {transaction.name}")
+    #does this belong here or in main?
 
