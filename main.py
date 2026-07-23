@@ -3,6 +3,7 @@ from expense import add_transaction, total_balance, type_balance, TransactionTyp
 
 transactions = []
 
+# Cross-platform screen clear (works on Windows and Linux/Mac)
 def clear_screen():
     os.system('cls' if os.name == 'nt' else 'clear')
 
@@ -32,9 +33,7 @@ while True:
         if trans:
             transactions.append(trans)
     elif choice == 2:
-        clear_screen()
         print("Exiting...")
         break
     else:
         print("Invalid input!")
-        continue

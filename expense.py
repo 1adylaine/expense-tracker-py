@@ -12,26 +12,30 @@ class Account(Enum):
 
 @dataclass
 class Transaction:
+    #Structure of single financial transaction
     name: str
     amount: float
     type: TransactionType
     account: Account
 
 def get_int(prompt="Enter choice: "):
+    #Get integer input from use with validation.
     while True:
         try:
             return int(input(prompt))
         except ValueError:
             print("Invalid input! Please enter a number.\n")
-
+        
 
 def add_transaction():
+    #Get transaction information from user input.
     name = input("Enter transaction description: ")
 
     try:
         amount = float(input("Enter amount: "))
     except ValueError:
         print("Invalid Input!\n")
+        return None
     
     print("Select Transaction Type")
     type_choice = get_int("[1] Income  [2] Expense: ")
@@ -39,20 +43,23 @@ def add_transaction():
     )
 
     print("Select Account")
-    type_acc = get_int("[1] Cash  [2] Gcash  [3] Bank: ")
+    account_choice = get_int("[1] Cash  [2] Gcash  [3] Bank: ")
+    #Use map for if statements using num input
+    account_map = {
+        1: Account.CASH,
+        2: Account.GCASH,
+        3: Account.CARD
+    }
 
-    if type_acc == 1:
-        account = Account.CASH
-    elif type_acc == 2:
-        account = Account.GCASH
-    elif type_acc == 3:
-        account = Account.CARD
-    else:
-        print("Invalid Input!")
-
+    account = account_map.get(account_choice)
+    if not account:
+        print("Invalid account choice!")
+        return None
+    
     return Transaction(name, amount, type, account)
 
 def type_balance(transaction_type, transactions):
+    #Calculate total balance for specific transaction type.
     balance = 0.0
     for transaction in transactions:
         if transaction.type == transaction_type:
@@ -60,6 +67,7 @@ def type_balance(transaction_type, transactions):
     return balance
 
 def total_balance(transactions):
+    #Calculate total balance (income - expense).
     balance = type_balance(TransactionType.INCOME, transactions) - type_balance(TransactionType.EXPENSE, transactions)
     return balance
 
