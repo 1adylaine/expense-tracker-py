@@ -71,4 +71,12 @@ def total_balance(transactions):
     balance = type_balance(TransactionType.INCOME, transactions) - type_balance(TransactionType.EXPENSE, transactions)
     return balance
 
+def account_balance(account_type, transactions):
+    #Calculate total balance for specific transaction type.
+    balance = 0.0
+    for transaction in transactions:
+        if transaction.account == account_type:
+            balance += transaction.amount
+    return balance
+
 
