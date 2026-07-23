@@ -1,5 +1,5 @@
 import os
-from expense import add_transaction, total_balance, type_balance, TransactionType, Account, get_int, account_balance
+from expense import add_transaction, total_balance, type_balance, TransactionType, Account, get_int, account_balance, transaction_history
 
 transactions = []
 
@@ -23,6 +23,7 @@ def default_display():
     print("\n====ADD TRANSACTION====")
 
 def accounts_balance_display():
+    #Display total balance in each account type (cash, gcash, or card) //does this belong here or in expense
     print("----ACCOUNTS BALANCE----")
     cash = account_balance(Account.CASH, transactions)
     gcash = account_balance(Account.GCASH, transactions)
@@ -36,7 +37,7 @@ while True:
     clear_screen()
     default_display()
 
-    choice = get_int("\n[1] Add Transaction  [2] Show Account Balance  [3] Exit: ")
+    choice = get_int("\n[1] Add Transaction  [2] Show Account Balance  [3] Show Transaction History  [4] Exit: ")
 
     if choice == 1:
         clear_screen()
@@ -48,6 +49,10 @@ while True:
         accounts_balance_display()
         input("\nPress Enter to continue...")  
     elif choice == 3:
+        clear_screen()
+        transaction_history(transactions)
+        input("\nPress Enter to continue...")  
+    elif choice == 4:
         print("Exiting...")
         break
     else:

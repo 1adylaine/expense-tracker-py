@@ -79,4 +79,7 @@ def account_balance(account_type, transactions):
             balance += transaction.amount
     return balance
 
+def transaction_history(transactions):
+    for transaction in transactions:
+        print(f"{transaction.type} || {transaction.amount} || {transaction.account} || {transaction.name}")
 
