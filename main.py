@@ -1,7 +1,10 @@
 import os
 from expense import add_transaction, total_balance, type_balance, TransactionType, Account, get_int, account_balance, transaction_history
+from file_handler import save_transactions, load_transactions
 
 transactions = []
+
+load_transactions(transactions)
 
 # Cross-platform screen clear (works on Windows and Linux/Mac)
 def clear_screen():
@@ -37,7 +40,7 @@ while True:
     clear_screen()
     default_display()
 
-    choice = get_int("\n[1] Add Transaction  [2] Show Account Balance  [3] Show Transaction History  [4] Exit: ")
+    choice = get_int("\n[1] Add Transaction  \n[2] Show Account Balance  \n[3] Show Transaction History  \n[4] Exit \nEnter choice: ")
 
     if choice == 1:
         clear_screen()
@@ -53,6 +56,7 @@ while True:
         transaction_history(transactions)
         input("\nPress Enter to continue...")  
     elif choice == 4:
+        save_transactions(transactions)
         print("Exiting...")
         break
     else:
