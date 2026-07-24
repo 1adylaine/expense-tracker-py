@@ -12,7 +12,8 @@ def save_transactions(transactions):
             "name": trans.name,
             "amount": trans.amount,
             "type": trans.type.value,
-            "account": trans.account.value
+            "account": trans.account.value,
+            "date": trans.date.isoformat()
         })
 
     with open(FILENAME, "w") as f:
@@ -23,7 +24,7 @@ def load_transactions(transactions):
     #load data from JSON file.
     if not os.path.exists(FILENAME):
         print(f"No save file found. Starting fresh.")
-        return
+        return  
 
     try:
         with open(FILENAME, "r") as f:
@@ -33,7 +34,8 @@ def load_transactions(transactions):
                 name=item["name"],
                 amount=item["amount"],
                 type=TransactionType(item["type"]),
-                account=Account(item["account"])
+                account=Account(item["account"]),
+                date=datetime.fromisoformat(item["date"])
             )
             transactions.append(trans)
 

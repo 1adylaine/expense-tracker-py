@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from enum import Enum
+from datetime import datetime
 
 class TransactionType(Enum):
     INCOME = "income"
@@ -17,6 +18,7 @@ class Transaction:
     amount: float
     type: TransactionType
     account: Account
+    date: datetime
 
 def get_int(prompt="Enter choice: "):
     #Get integer input from use with validation.
@@ -55,8 +57,9 @@ def add_transaction():
     if not account:
         print("Invalid account choice!")
         return None
-    
-    return Transaction(name, amount, type, account)
+
+    date = datetime.now()
+    return Transaction(name, amount, type, account, date)
 
 def type_balance(transaction_type, transactions):
     #Calculate total balance for specific transaction type.
@@ -84,12 +87,16 @@ def account_balance(account_type, transactions):
 
 def transaction_history(transactions):
     for transaction in transactions:
-        print(f"{transaction.type} || {transaction.amount} || {transaction.account} || {transaction.name}")
+        date_str = transaction.date.strftime('%m/%d/%Y')
+        trans_type = transaction.type.value  # Get enum value
+        account = transaction.account.value
+        print(f"{trans_type} || {transaction.amount} || {account} || {transaction.name} || {date_str}")
     #does this belong here or in main?
 
 
 def remove_transaction(transactions):
-    print("[1] Delete specific transaction\n [2] Delete latest transaction \n[3] Clear transaction")
+    #deletes transaction in the list (specific, lastest, or delete all transaction)
+    print("[1] Delete specific transaction \n[2] Delete latest transaction \n[3] Clear transaction")
     choice = get_int("Enter choice: ")
 
     if choice == 1:
