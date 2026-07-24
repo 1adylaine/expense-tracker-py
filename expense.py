@@ -87,3 +87,29 @@ def transaction_history(transactions):
         print(f"{transaction.type} || {transaction.amount} || {transaction.account} || {transaction.name}")
     #does this belong here or in main?
 
+
+def remove_transaction(transactions):
+    print("[1] Delete specific transaction\n [2] Delete latest transaction \n[3] Clear transaction")
+    choice = get_int("Enter choice: ")
+
+    if choice == 1:
+        delete = get_int("Enter Transaction number to delete: ")
+        delete -= 1
+        del transactions[delete]
+        print("---Updated Transactions List---")
+        transaction_history(transactions)
+    elif choice == 2:
+        transactions.pop()
+        print("---Updated Transactions List---")
+        transaction_history(transactions)
+    elif choice == 3:
+        confirm = input("Are you sure you want to clear transaction? [Y/N]: ")
+        if confirm in ('n', 'N'):
+            print("Request cancelled. Returning to menu...")
+            return
+        else:
+            print("Successfully cleared.")
+            transactions.clear()
+    else:
+        print("Invalid input!")
+
