@@ -1,9 +1,58 @@
 [
   {
-    "name": "allowance",
-    "amount": 1000.0,
+    "name": "Allowance ",
+    "amount": 1500.0,
     "type": "income",
     "account": "cash",
-    "date": "2026-07-24T21:44:39.846435"
+    "date": "2026-07-27T00:00:15.974802"
+  },
+  {
+    "name": "powder",
+    "amount": 33.0,
+    "type": "expense",
+    "account": "cash",
+    "date": "2026-07-27T00:01:03.299595"
+  },
+  {
+    "name": "Pasta",
+    "amount": 32.5,
+    "type": "expense",
+    "account": "cash",
+    "date": "2026-07-27T00:01:36.943212"
+  },
+  {
+    "name": "Chicken",
+    "amount": 50.0,
+    "type": "expense",
+    "account": "cash",
+    "date": "2026-07-27T00:01:56.694368"
+  },
+  {
+    "name": "Softdrinks",
+    "amount": 15.0,
+    "type": "expense",
+    "account": "cash",
+    "date": "2026-07-27T00:02:17.431756"
+  },
+  {
+    "name": "Guiter pick",
+    "amount": 30.5,
+    "type": "expense",
+    "account": "cash",
+    "date": "2026-07-27T15:30:24.324600"
+  },
+  {
+    "name": "Mcdo",
+    "amount": 97.0,
+    "type": "expense",
+    "account": "cash",
+    "date": "2026-07-27T15:30:59.488216"
+  },
+  {
+    "name": "Lipbalm",
+    "amount": 50.0,
+    "type": "expense",
+    "account": "cash",
+    "date": "2026-07-27T15:31:17.082803"
   }
 ]
