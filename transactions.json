@@ -54,5 +54,26 @@
     "type": "expense",
     "account": "cash",
     "date": "2026-07-27T15:31:17.082803"
+  },
+  {
+    "name": "MR.DIY",
+    "amount": 129.0,
+    "type": "expense",
+    "account": "cash",
+    "date": "2026-07-27T20:30:51.944660"
+  },
+  {
+    "name": "Sisig",
+    "amount": 85.0,
+    "type": "expense",
+    "account": "cash",
+    "date": "2026-07-27T20:31:55.768397"
+  },
+  {
+    "name": "Pamasahe",
+    "amount": 30.0,
+    "type": "expense",
+    "account": "cash",
+    "date": "2026-07-27T20:32:26.097415"
   }
 ]

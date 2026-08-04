@@ -1,70 +1,41 @@
-import os
-from expense import add_transaction, total_balance, type_balance, TransactionType, Account, get_int, account_balance, transaction_history, remove_transaction
-from file_handler import save_transactions, load_transactions
+from tkinter import *
+from expense import total_balance, type_balance, TransactionType
+from file_handler import load_transactions
+
+window = Tk()
+window.title("Expense Tracker")
+window.geometry("600x400")
+window.config(background="black")
 
 transactions = []
-
 load_transactions(transactions)
 
-# Cross-platform screen clear (works on Windows and Linux/Mac)
-def clear_screen():
-    os.system('cls' if os.name == 'nt' else 'clear')
+title = Label(window, text="EXPENSE TRACKER", font=("Arial", 16, "bold"), bg="black", fg="white")
+title.pack(pady=10)
 
-def default_display():
-    print("-----BALANCE-----")
+# Balance display
+balance_label = Label(window, text="", font=("Arial", 14), bg="black", fg="white")
+balance_label.pack(pady=5)
+
+# Income display
+income_label = Label(window, text="", font=("Arial", 10), bg="black", fg="green")
+income_label.pack(pady=5)
+
+# Expense display
+expense_label = Label(window, text="", font=("Arial", 10), bg="black", fg="red")
+expense_label.pack(pady=5)
+
+# Update display function
+def update_display():
     balance = total_balance(transactions)
-    print(f"${balance}")
-
-    print("-----INCOME-----")
     income = type_balance(TransactionType.INCOME, transactions)
-    print(f"${income}")
-
-    print("-----EXPENSE-----")
     expense = type_balance(TransactionType.EXPENSE, transactions)
-    print(f"${expense}")
-
-    print("\n====ADD TRANSACTION====")
-
-def accounts_balance_display():
-    #Display total balance in each account type (cash, gcash, or card) //does this belong here or in expense
-    print("----ACCOUNTS BALANCE----")
-    cash = account_balance(Account.CASH, transactions)
-    gcash = account_balance(Account.GCASH, transactions)
-    card = account_balance(Account.CARD, transactions)
     
-    print(f"CASH: ${cash}")
-    print(f"GCASH: ${gcash}")
-    print(f"CARD: ${card}")
+    balance_label.config(text=f"Balance: ${balance:.2f}")
+    income_label.config(text=f"Income: ${income:.2f}")
+    expense_label.config(text=f"Expense: ${expense:.2f}")
 
-while True:
-    clear_screen()
-    default_display()
+# Show on startup
+update_display()
 
-    choice = get_int("\n[1] Add Transaction  \n[2] Show Account Balance  \n[3] Show Transaction History \n[4] Remove Transaction \n[5] Exit \nEnter choice: ")
-
-    if choice == 1:
-        clear_screen()
-        trans = add_transaction()
-        if trans:
-            transactions.append(trans)
-    elif choice == 2:
-        clear_screen()
-        accounts_balance_display()
-        input("\nPress Enter to continue...")  
-    elif choice == 3:
-        clear_screen()
-        transaction_history(transactions)
-        input("\nPress Enter to continue...")  
-    elif choice == 4:
-        clear_screen()
-        transaction_history(transactions)
-        remove_transaction(transactions)
-        input("\nPress Enter to continue...")  
-    elif choice == 5:
-        save_transactions(transactions)
-        print("Exiting...")
-        break
-    else:
-        print("Invalid input!")
-
-    
+window.mainloop()
