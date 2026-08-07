@@ -122,6 +122,37 @@ def save_transaction():
 save_btn = Button(add_frame, text="SAVE", command=save_transaction, bg="green", fg="white", padx=10, pady=10)
 save_btn.pack(pady=10)
 
+#Account balance frame and function
+account_frame = Frame(window, bg="black")
+
+Label(account_frame, text="ACCOUNT BALANCE", font=("Arial", 16, "bold"), bg="black", fg="white").pack(pady=20)
+
+cash_account_label = Label(account_frame, text="", font=("Arial", 12), bg="black", fg="white")
+cash_account_label.pack(pady=5)
+
+gcash_account_label = Label(account_frame, text="", font=("Arial", 12), bg="black", fg="white")
+gcash_account_label.pack(pady=5)
+
+card_account_label = Label(account_frame, text="", font=("Arial", 12), bg="black", fg="white")
+card_account_label.pack(pady=5)
+
+#Account balance function
+def show_account_balance():
+    cash = account_balance(Account.CASH, transactions)
+    gcash = account_balance(Account.GCASH, transactions)
+    card = account_balance(Account.CARD, transactions)
+
+    cash_account_label.config(text=f"CASH: ${cash:.2f}")
+    gcash_account_label.config(text=f"GCASH: ${gcash:.2f}")
+    card_account_label.config(text=f"CARD: ${card:.2f}")
+
+    #clear again after
+    display_frame.pack_forget()
+    account_frame.pack(fill="both", expand=True)
+
+back_account_btn = Button(account_frame, text="BACK", command=lambda: (account_frame.pack_forget(), display_frame.pack(fill="both", expand=True)), bg="gray", fg="white", padx=10, pady=10)
+back_account_btn.pack(pady=10)
+
 #add transaction 
 middle_frame = Frame(display_frame, bg="black")
 middle_frame.pack(pady=20)
@@ -137,7 +168,7 @@ add_btn.pack()
 bottom_frame = Frame(display_frame, bg="black")
 bottom_frame.pack(fill="both", expand=True, padx=20, pady=20)
 
-account_btn = Button(bottom_frame, text="Show Account\nBalance", bg="blue", fg="white", padx=30, pady=20, font=("Arial", 10))
+account_btn = Button(bottom_frame, text="Show Account\nBalance", command=show_account_balance, bg="blue", fg="white", padx=30, pady=20, font=("Arial", 10))
 account_btn.grid(row=0, column=0, padx=10, pady=10, sticky="nswe") #grud ti irgabuze wudgets in table like layout
 
 history_btn = Button(bottom_frame, text="Show Transaction\nHistory", bg="blue", fg="white", padx=30, pady=20, font=("Arial", 10))
