@@ -1,6 +1,8 @@
 from tkinter import *
-from expense import total_balance, type_balance, TransactionType
+from tkinter import messagebox
+from expense import total_balance, type_balance, TransactionType, Account, Transaction, account_balance
 from file_handler import load_transactions, save_transactions
+from datetime import datetime
 
 window = Tk()
 window.title("Expense Tracker") #title of window
@@ -59,6 +61,67 @@ def update_display():
 # Show on startup
 update_display()
 
+#add transaction frame function
+add_frame = Frame(window, bg="black")
+
+Label(add_frame, text="ADD TRANSACTION", font=("Arial", 16, "bold"), bg="black", fg="white").pack(pady=20)
+
+Label(add_frame, text="Description:", bg="black", fg="white").pack(pady=5)
+desc_entry = Entry(add_frame, width=30, bg="black", fg="white")
+desc_entry.pack(pady=5)
+
+Label(add_frame, text="Amount:", bg="black", fg="white").pack(pady=5)
+amount_entry = Entry(add_frame, width=30, bg="black", fg="white")
+amount_entry.pack(pady=5)
+
+Label(add_frame, text="Type:", bg="black", fg="white").pack(pady=5)
+type_var = StringVar(value="income")
+Radiobutton(add_frame, text="Income", variable=type_var, value="income", bg="black", fg="white", selectcolor="black").pack()
+Radiobutton(add_frame, text="Expense", variable=type_var, value="expense", bg="black", fg="white", selectcolor="black").pack()
+
+Label(add_frame, text="Account:", bg="black", fg="white").pack(pady=5)
+account_var = StringVar(value="cash")
+account_menu = OptionMenu(add_frame, account_var, "cash", "gcash", "card")
+account_menu.config(bg="black", fg="white")
+account_menu.pack(pady=5)
+
+#the function to save transaction
+def save_transaction():
+    try:
+        name = desc_entry.get()
+        amount = float(amount_entry.get())
+        trans_type = TransactionType(type_var.get())
+        account = Account(account_var.get())
+
+        if not name:
+            messagebox.showerror("Error", "Please enter a description!")
+            return
+
+        if amount <= 0:
+            messagebox.showerror("Error", "Amount must be greater than 0!")
+            return
+
+        trans = Transaction(name, amount, trans_type, account, datetime.now())
+        transactions.append(trans)
+
+        update_display()
+
+        #clear input after
+        desc_entry.delete(0, END)
+        amount_entry.delete(0, END)
+        type_var.set("income")
+        account_var.set("cash")
+
+        #go back to display
+        add_frame.pack_forget()
+        display_frame.pack(fill="both", expand=True)
+        messagebox.showinfo("Success", "Transaction added!")
+    except ValueError:
+        messagebox.showerror("Error", "Invalid amount! Enter a number.")
+
+save_btn = Button(add_frame, text="SAVE", command=save_transaction, bg="green", fg="white", padx=10, pady=10)
+save_btn.pack(pady=10)
+
 #add transaction 
 middle_frame = Frame(display_frame, bg="black")
 middle_frame.pack(pady=20)
@@ -90,6 +153,7 @@ bottom_frame.grid_rowconfigure(0, weight=1)
 bottom_frame.grid_rowconfigure(1, weight=1)
 bottom_frame.grid_columnconfigure(0, weight=1)
 bottom_frame.grid_columnconfigure(1, weight=1)
+#fix layout tomorrow and add functionalities
 
 
 window.mainloop()
