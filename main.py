@@ -153,6 +153,39 @@ def show_account_balance():
 back_account_btn = Button(account_frame, text="BACK", command=lambda: (account_frame.pack_forget(), display_frame.pack(fill="both", expand=True)), bg="gray", fg="white", padx=10, pady=10)
 back_account_btn.pack(pady=10)
 
+#Transaction history frame and function
+history_frame = Frame(window, bg="black")
+
+Label(history_frame, text="TRANSACTION HISTORY", font=("Arial", 16, "bold"), bg="black", fg="white").pack(pady=20)
+
+history_text = Text(history_frame, height=18, width=62, bg="black", fg="white")
+history_text.pack(pady=10, padx=20)
+
+#transaction history function
+def show_transaction_history():
+    history_text.config(state="normal")
+    history_text.delete(1.0, END)
+
+    if not transactions:
+        history_text.insert(1.0, "No transaction yet!")
+    else:
+        header = f"{'DATE':<12} {'TYPE':<10} {'AMOUNT':<12} {'ACCOUNT':<8} {'DESCRIPTION':<20}\n"
+        header += "-" * 60 + "\n"
+        history_text.insert(1.0, header)
+
+        for trans in transactions:
+            date_str = trans.date.strftime('%m/%d/%Y')
+            line = f"{date_str:<12} {trans.type.value.upper():<10} ${trans.amount:<11.2f} {trans.account.value.upper():<8} {trans.name:<20}\n"
+            history_text.insert(END, line)
+
+    history_text.config(state="disabled") #lock and read only
+    display_frame.pack_forget()
+    history_frame.pack(fill="both", expand=True)
+
+back_history_btn = Button(history_frame, text="BACK", command=lambda: (history_frame.pack_forget(), display_frame.pack(fill="both", expand=True)), bg="gray", fg="white", padx=10, pady=10)
+back_history_btn.pack(pady=10)
+#another back button can i create one function for these?
+
 #add transaction 
 middle_frame = Frame(display_frame, bg="black")
 middle_frame.pack(pady=20)
@@ -171,7 +204,7 @@ bottom_frame.pack(fill="both", expand=True, padx=20, pady=20)
 account_btn = Button(bottom_frame, text="Show Account\nBalance", command=show_account_balance, bg="blue", fg="white", padx=30, pady=20, font=("Arial", 10))
 account_btn.grid(row=0, column=0, padx=10, pady=10, sticky="nswe") #grud ti irgabuze wudgets in table like layout
 
-history_btn = Button(bottom_frame, text="Show Transaction\nHistory", bg="blue", fg="white", padx=30, pady=20, font=("Arial", 10))
+history_btn = Button(bottom_frame, text="Show Transaction\nHistory", command=show_transaction_history, bg="blue", fg="white", padx=30, pady=20, font=("Arial", 10))
 history_btn.grid(row=0, column=1, padx=10, pady=10, sticky="nsew") #nsew widget will stretch to fill its entire grid cell
 
 remove_btn = Button(bottom_frame, text="Remove\nTransaction", bg="blue", fg="white", padx=30, pady=20, font=("Arial", 10))
