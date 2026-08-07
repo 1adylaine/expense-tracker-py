@@ -186,6 +186,51 @@ back_history_btn = Button(history_frame, text="BACK", command=lambda: (history_f
 back_history_btn.pack(pady=10)
 #another back button can i create one function for these?
 
+#remvoe transaction frame and function
+remove_frame = Frame(window, bg="black")
+
+Label(remove_frame, text="REMOVE TRANSACTION", font=("Arial", 16, "bold"), bg="black", fg="white").pack(pady=20)
+
+Label(remove_frame, text="Select transaction to remove:", bg="black", fg="white").pack(pady=5)
+
+transactions_listbox = Listbox(remove_frame, height=10, width= 70, bg="black", fg="white")
+transactions_listbox.pack(pady=10, padx=10)
+
+#transaction list function
+def show_remove_frame():
+    transactions_listbox.delete(0, END)
+
+    if not transactions:
+        messagebox.showwarning("Warning", "No transaction to remove!")
+        return
+    for i, trans in enumerate(transactions):
+        date_str = trans.date.strftime('%m/%d/%Y')
+        item = f"{i+1}. {date_str} | {trans.type.value.upper():<8} | ${trans.amount:<8.2f} | {trans.account.value.upper():<6} | {trans.name}"
+        transactions_listbox.insert(END, item)
+
+    display_frame.pack_forget()
+    remove_frame.pack(fill="both", expand=True)
+
+#remove selected transaction function
+def remove_transaction():
+    selection = transactions_listbox.curselection()
+
+    if not selection:
+        messagebox.showerror("Error", "Please select a transaction!")
+        return
+
+    index = selection[0]
+    removed = transactions.pop(index)
+    update_display()
+    transactions_listbox.delete(index)
+    messagebox.showinfo("Success", f"Removed: {removed.name}")
+
+remove_btn_action = Button(remove_frame, text="Remove Selected", command=remove_transaction, bg="red", fg="white", padx=20, pady=10)
+remove_btn_action.pack(pady=10)
+
+back_remove_btn = Button(remove_frame, text="Back", command=lambda: (remove_frame.pack_forget(), display_frame.pack(fill="both", expand=True)), bg="gray", fg="white", padx=20, pady=10)
+back_remove_btn.pack(pady=10)
+
 #add transaction 
 middle_frame = Frame(display_frame, bg="black")
 middle_frame.pack(pady=20)
@@ -207,7 +252,7 @@ account_btn.grid(row=0, column=0, padx=10, pady=10, sticky="nswe") #grud ti irga
 history_btn = Button(bottom_frame, text="Show Transaction\nHistory", command=show_transaction_history, bg="blue", fg="white", padx=30, pady=20, font=("Arial", 10))
 history_btn.grid(row=0, column=1, padx=10, pady=10, sticky="nsew") #nsew widget will stretch to fill its entire grid cell
 
-remove_btn = Button(bottom_frame, text="Remove\nTransaction", bg="blue", fg="white", padx=30, pady=20, font=("Arial", 10))
+remove_btn = Button(bottom_frame, text="Remove\nTransaction", command=show_remove_frame, bg="blue", fg="white", padx=30, pady=20, font=("Arial", 10))
 remove_btn.grid(row=1, column=0, padx=10, pady=10, sticky="nsew")
 
 exit_btn = Button(bottom_frame, text="Save & Exit", command=lambda: (save_transactions(transactions), window.quit()), bg="red", fg="white", padx=30, pady=20, font=("Arial", 10))
